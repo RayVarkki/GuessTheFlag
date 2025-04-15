@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    @State private var showAlert = false
     var body: some View {
         VStack {
             HStack {
@@ -60,8 +62,50 @@ struct ContentView: View {
         Text("WHY DID YOU REDEEM IT??")
             .frame(width: 100, height: 100)
             .background(.red.gradient)
-
         
+        VStack {
+            Button("Button 1") { }
+                .buttonStyle(.bordered)
+            Button("Button 2", role: .destructive) { }
+                .buttonStyle(.bordered)
+                .tint(.green)
+            Button("Button 3") { }
+                .buttonStyle(.borderedProminent)
+            Button("Button 4", role: .destructive) { }
+                .buttonStyle(.borderedProminent)
+            Button {
+                print("Button was tapped")
+            } label: {
+                Text("Tap me!")
+                    .padding()
+                    .foregroundStyle(.white)
+                    .background(.red)
+            }
+            Button("Hi") {
+                
+            }
+            Button("Edit", systemImage: "pencil") {
+                print("Edit button was tapped")
+            }
+            Button {
+                print("Edit button was tapped")
+            } label: {
+                Label("Edit", systemImage: "pencil")
+                    .padding()
+                    .foregroundStyle(.white)
+                    .background(.red)
+            }
+            Button("Show Alert"){
+                showAlert = true
+            }.alert("YOU REDEEMED IT!!", isPresented: $showAlert) {
+                Button("OK sorry SAR...", role: .cancel){
+                    
+                }
+            } message: {
+                Text("Next time don't redeem it")
+            }
+        }
+
     }
 }
 
